@@ -37,4 +37,12 @@ public class ParkingLotTest {
         assertEquals(car1, fetchedCar1);
         assertEquals(car2, fetchedCar2);
     }
+    //Case 4 - Given a parking lot, and a wrong parking ticket, When fetch the car, Then return nothing.
+    @Test
+    void should_return_nothing_when_fetch_given_parking_lot_and_wrong_ticket() {
+        ParkingLot parkingLot = new ParkingLot();
+        Ticket wrongTicket = new Ticket(null, 1, parkingLot);
+        Car fetchedCar = parkingLot.fetch(wrongTicket);
+        assertNull(fetchedCar);
+    }
 }
