@@ -1,10 +1,21 @@
 package com.afs.parkinglot;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ParkingLotTest {
+
+    private final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+    @BeforeEach
+    public void setUp() {
+        System.setOut(new PrintStream(outputStream));
+    }
 
     //Case 1 - Given a parking lot, and a car, When park the car, Then return a parking ticket.
     @Test
@@ -68,4 +79,24 @@ public class ParkingLotTest {
         Ticket ticket3 = parkingLot.park(car3);
         assertNull(ticket3);
     }
+    //Story 2
+    @Test
+    void should_return_error_message_when_fetch_given_used_ticket() {
+        ParkingLot parkingLot = new ParkingLot();
+        Car car = new Car("parking number 1");
+        Ticket ticket = parkingLot.park(car);
+        parkingLot.fetch(ticket);
+        parkingLot.fetch(ticket);
+        assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
+    }
+    @Test
+    void should_return_error_message_when_fetch_given_wrong_ticket() {
+        ParkingLot parkingLot = new ParkingLot();
+        Car car = new Car("parking number 1");
+        Ticket wrongTicket = new Ticket(null, 2, parkingLot);
+        parkingLot.fetch(wrongTicket);
+        assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
+    }
+
+
 }
