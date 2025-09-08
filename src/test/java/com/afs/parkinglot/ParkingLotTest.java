@@ -127,6 +127,16 @@ public class ParkingLotTest {
         Car fetchedCar = parkingBoy.fetch(ticket);
         assertEquals(car, fetchedCar);
     }
+    @Test
+    void should_return_error_message_when_standard_parking_boy_fetches_with_used_ticket() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        StandardParkingBoy parkingBoy = new StandardParkingBoy(Arrays.asList(parkingLot));
+        Ticket ticket = parkingBoy.park(car);
+        parkingBoy.fetch(ticket);
+        parkingBoy.fetch(ticket);
+        assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
+    }
 
 }
 
