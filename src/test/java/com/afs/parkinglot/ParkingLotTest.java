@@ -15,6 +15,14 @@ public class ParkingLotTest {
         Ticket ticketResult = new Ticket(car, 1, parkingLot);
         assertEquals(ticketResult, ticket);
     }
-
+    //Case 2 - Given a parking lot with a parked car, and a parking ticket, When fetch the car, Then return the parked car.
+    @Test
+    void should_return_parked_car_when_fetch_given_parking_lot_with_parked_car_and_ticket() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        Ticket ticket = parkingLot.park(car);
+        Car fetchedCar = parkingLot.fetch(ticket);
+        assertEquals(car, fetchedCar);
+    }
 
 }
