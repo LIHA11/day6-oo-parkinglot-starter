@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,6 +18,7 @@ public class ParkingLotTest {
         System.setOut(new PrintStream(outputStream));
     }
 
+    //Story 1
     //Case 1 - Given a parking lot, and a car, When park the car, Then return a parking ticket.
     @Test
     void should_return_ticket_when_park_given_parking_lot_and_car() {
@@ -106,4 +108,19 @@ public class ParkingLotTest {
         parkingLot.park(car);
         assertTrue(outputStream.toString().contains("No available position."));
     }
+
+    //Story 3
+    @Test
+    void should_return_ticket_when_standard_parking_boy_parks_car() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        StandardParkingBoy parkingBoy = new StandardParkingBoy(Arrays.asList(parkingLot));
+        Ticket ticket = parkingBoy.park(car);
+        assertNotNull(ticket);
+    }
+
 }
+
+
+
+
