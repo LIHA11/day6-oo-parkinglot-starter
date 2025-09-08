@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.stream.IntStream;
 
 public class ParkingLot {
-    private  int capacity = 10;
+    private int capacity = 10;
     private Map<Ticket, Car> parkedCars = new HashMap<>();
 
     public void setCapacity(int capacity) {
@@ -31,7 +31,10 @@ public class ParkingLot {
             car = parkedCars.get(ticket);
             parkedCars.remove(ticket);
             capacity++;
+        } else {
+            System.out.println("Unrecognized parking ticket.");
         }
         return car;
     }
+
 }
