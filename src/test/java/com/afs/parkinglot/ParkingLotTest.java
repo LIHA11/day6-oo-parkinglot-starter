@@ -55,4 +55,14 @@ public class ParkingLotTest {
         Car fetchedCar = parkingLot.fetch(ticket);
         assertNull(fetchedCar);
     }
+    //Case 6 - Given a parking lot without any position, and a car, When park the car, Then return nothing
+    @Test
+    void should_return_nothing_when_park_given_parking_lot_without_position_and_car() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        parkingLot.setCapacity(0);
+        parkingLot.park(new Car("parking number 1"));
+        Ticket ticket = parkingLot.park(car);
+        assertNull(ticket);
+    }
 }
