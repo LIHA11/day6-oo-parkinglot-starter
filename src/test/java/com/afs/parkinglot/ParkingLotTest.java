@@ -59,10 +59,13 @@ public class ParkingLotTest {
     @Test
     void should_return_nothing_when_park_given_parking_lot_without_position_and_car() {
         Car car = new Car("parking number 1");
+        Car car2 = new Car("parking number 2");
+        Car car3 = new Car("parking number 3");
         ParkingLot parkingLot = new ParkingLot();
-        parkingLot.setCapacity(0);
-        parkingLot.park(new Car("parking number 1"));
+        parkingLot.setCapacity(2);
         Ticket ticket = parkingLot.park(car);
-        assertNull(ticket);
+        Ticket ticket2 = parkingLot.park(car2);
+        Ticket ticket3 = parkingLot.park(car3);
+        assertNull(ticket3);
     }
 }
