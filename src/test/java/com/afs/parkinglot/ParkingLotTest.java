@@ -45,4 +45,14 @@ public class ParkingLotTest {
         Car fetchedCar = parkingLot.fetch(wrongTicket);
         assertNull(fetchedCar);
     }
+    //Case 5 - Given a parking lot, and a used parking ticket, When fetch the car, Then return nothing.
+    @Test
+    void should_return_nothing_when_fetch_given_parking_lot_and_used_ticket() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        Ticket ticket = parkingLot.park(car);
+        parkingLot.fetch(ticket);
+        Car fetchedCar = parkingLot.fetch(ticket);
+        assertNull(fetchedCar);
+    }
 }
