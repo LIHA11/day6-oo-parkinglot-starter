@@ -118,6 +118,15 @@ public class ParkingLotTest {
         Ticket ticket = parkingBoy.park(car);
         assertNotNull(ticket);
     }
+    @Test
+    void should_return_car_when_standard_parking_boy_fetches_with_valid_ticket() {
+        Car car = new Car("parking number 1");
+        ParkingLot parkingLot = new ParkingLot();
+        StandardParkingBoy parkingBoy = new StandardParkingBoy(Arrays.asList(parkingLot));
+        Ticket ticket = parkingBoy.park(car);
+        Car fetchedCar = parkingBoy.fetch(ticket);
+        assertEquals(car, fetchedCar);
+    }
 
 }
 
