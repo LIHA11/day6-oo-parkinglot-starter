@@ -13,6 +13,11 @@ public class ParkingLot {
     }
 
     public Ticket park(Car car) {
+       if(capacity<=0) {
+           System.out.println("No available position.");
+           return null;
+       }
+
         return IntStream.rangeClosed(1, capacity).boxed()
                 .filter(position -> parkedCars.values().stream().noneMatch(parkedCar -> parkedCar.equals(car)))
                 .findFirst()

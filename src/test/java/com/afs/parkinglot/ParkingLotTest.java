@@ -98,5 +98,12 @@ public class ParkingLotTest {
         assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
     }
 
-
+    @Test
+    void should_return_error_message_when_park_without_position() {
+        ParkingLot parkingLot = new ParkingLot();
+        parkingLot.setCapacity(0);
+        Car car = new Car("parking number 1");
+        parkingLot.park(car);
+        assertTrue(outputStream.toString().contains("No available position."));
+    }
 }
