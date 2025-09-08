@@ -24,5 +24,17 @@ public class ParkingLotTest {
         Car fetchedCar = parkingLot.fetch(ticket);
         assertEquals(car, fetchedCar);
     }
-
+    //Case 3 - Given a parking lot with two parked cars, and two parking tickets, When fetch the car twice, Then return the right car with each ticket
+    @Test
+    void should_return_right_car_when_fetch_twice_given_parking_lot_with_two_parked_cars_and_two_tickets() {
+        Car car1 = new Car("parking number 1");
+        Car car2 = new Car("parking number 2");
+        ParkingLot parkingLot = new ParkingLot();
+        Ticket ticket1 = parkingLot.park(car1);
+        Ticket ticket2 = parkingLot.park(car2);
+        Car fetchedCar1 = parkingLot.fetch(ticket1);
+        Car fetchedCar2 = parkingLot.fetch(ticket2);
+        assertEquals(car1, fetchedCar1);
+        assertEquals(car2, fetchedCar2);
+    }
 }
