@@ -138,6 +138,7 @@ public class ParkingLotTest {
         assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
     }
 
+    // Story 4
     @Test
     void should_park_to_second_parking_lot_when_first_is_full() {
         ParkingLot parkingLot1 = new ParkingLot();
