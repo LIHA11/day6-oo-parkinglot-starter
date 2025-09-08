@@ -138,6 +138,23 @@ public class ParkingLotTest {
         assertTrue(outputStream.toString().contains("Unrecognized parking ticket."));
     }
 
+    @Test
+    void should_park_to_second_parking_lot_when_first_is_full() {
+        ParkingLot parkingLot1 = new ParkingLot();
+        parkingLot1.setCapacity(1);
+        ParkingLot parkingLot2 = new ParkingLot();
+        parkingLot2.setCapacity(1);
+        StandardParkingBoy parkingBoy = new StandardParkingBoy(Arrays.asList(parkingLot1, parkingLot2));
+        Car car1 = new Car("parking number 1");
+        Car car2 = new Car("parking number 2");
+        Ticket ticket1 = parkingBoy.park(car1);
+        Ticket ticket2 = parkingBoy.park(car2);
+        assertNotNull(ticket1);
+        assertNotNull(ticket2);
+        assertEquals(car1, parkingBoy.fetch(ticket1));
+        assertEquals(car2, parkingBoy.fetch(ticket2));
+    }
+
 }
 
 

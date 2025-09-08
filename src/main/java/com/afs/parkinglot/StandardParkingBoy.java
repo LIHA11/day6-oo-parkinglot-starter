@@ -11,11 +11,11 @@ public class StandardParkingBoy {
 
     public Ticket park(Car car) {
         for (ParkingLot parkingLot : parkingLots) {
-            Ticket ticket = parkingLot.park(car);
-            if (ticket != null) {
-                return ticket;
+            if (parkingLot.getAvailablePosition() > 0) {
+                return parkingLot.park(car);
             }
         }
+
         System.out.println("No available position.");
         return null;
     }
